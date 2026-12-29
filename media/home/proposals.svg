@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <defs>
+    <linearGradient id="tab" x2="0" y2="1">
+      <stop stop-color="#6998ff"/><stop offset="1" stop-color="#2549c5"/>
+    </linearGradient>
+    <linearGradient id="front" x2=".1" y2="1">
+      <stop stop-color="#557bff"/><stop offset="1" stop-color="#2345e6"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#tab)" d="M3 15a6 6 0 0 1 6-6h16c6 0 7 7 13 7h25a6 6 0 0 1 6 6v33H3Z"/>
+  <rect x="9" y="18" width="53" height="34" rx="3" fill="#c4d4ff" transform="rotate(-6 36 36)"/>
+  <rect x="7" y="21" width="58" height="33" rx="3" fill="white"/>
+  <path fill="url(#front)" d="M1 32a6 6 0 0 1 6-6h58a6 6 0 0 1 6 6l-2 25a7 7 0 0 1-7 6H10a7 7 0 0 1-7-6Z"/>
+  <path d="M7 26.5h58" stroke="#a0bdff"/>
+  <path stroke="#fff" stroke-width="4" d="M36 33v23M24.5 44.5h23M28 36.5l16 16m0-16-16 16"/>
+</svg>
