@@ -1,0 +1,40 @@
+/* Shared project spacing, typography and responsive columns. */
+.lpc-doc {
+  --space:70px; --gap:12px; --radius:16px; --case-aspect:1086/594;
+  padding:70px max(7.5%, (100% - 1210px)/2); gap:var(--space);
+}
+.lpc-doc>section {gap:var(--space)}
+.lpc-doc :is(h2,h3,h4) {line-height:1.24; font-weight:400}
+.lpc-doc .tag {height:28px; font-size:11px; margin-bottom:12px}
+.lpc-doc h4 {font-size:16px}
+.lpc-doc p {font-size:12px; line-height:1.7; color:#555; letter-spacing:-.018em; max-width:532px}
+
+/* Leave the right half of the opening blank. The next chapters use two text columns. */
+.case-lead {display:flex; flex-direction:column; align-items:start; gap:32px}
+.case-meta {display:flex; gap:10px 15px; align-items:baseline; flex-wrap:wrap; padding-block:7px; font-size:12px; line-height:1.65; letter-spacing:-.02em}
+.case-meta div {display:flex; align-items:baseline; gap:8px}
+.case-meta div+div {padding-left:15px; border-left:1px solid #e1e1e1}
+.case-meta dt {color:#757575; white-space:nowrap}
+.case-meta dd {color:#222}
+.case-heading,.case-note {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,min(49%,531px)); gap:32px; align-items:start}
+.case-note {align-items:center}
+.case-note p {margin-top:16px; max-width:315px}
+
+@container (max-width:900px) {
+  .case-heading,.case-note {grid-template-columns:1fr; gap:20px}
+  .case-note p {max-width:532px}
+  .case-meta {flex-direction:column; gap:5px; padding-block:0}
+  .case-meta div+div {border:0; padding:0}
+  .case-meta div {display:grid; grid-template-columns:72px minmax(0,1fr); gap:6px}
+}
+@container (max-width:735px) {
+  .lpc-doc {--space:40px; --gap:8px; --radius:10px; padding:32px 20px 40px}
+  .case-lead {gap:24px}
+  .lpc-doc h2 {font-size:24px; max-width:23em}
+  .lpc-doc h3 {font-size:20px}
+  .lpc-doc p {line-height:1.68}
+  .lpc-doc .case-note p {margin-top:12px}
+}
+@container (max-width:580px) {
+  .case-meta div {grid-template-columns:78px minmax(0,1fr)}
+}

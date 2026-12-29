@@ -1,0 +1,40 @@
+.profile-roles > div + div {border-top:1px solid #869bb133; margin-top:20px; padding-top:20px}
+.profile-roles dt {font-size:17px; font-weight:500}
+.profile .profile-roles dd {margin:5px 0 0}
+.profile-roles dd > span {color:#475669; font-size:14px}
+.profile-roles p {margin-top:10px; font-size:14px; text-wrap:pretty}
+.profile-links {display:flex; flex-wrap:wrap; gap:0 16px; margin:6px 0 -6px}
+.related-work {
+  display:inline-flex; align-items:center; gap:5px; min-height:36px;
+  color:#304f79; font-size:13px; letter-spacing:-.025em; line-height:1.45;
+}
+.related-work:is(:hover,:focus-visible) {text-decoration:underline; text-underline-offset:4px}
+.profile a:focus-visible {outline:2px solid #304f79; outline-offset:3px}
+.recognition {list-style:none; padding:0; margin:-7px 0 0; font-size:14px; line-height:1.65}
+.recognition .related-work {font-size:14px}
+.recognition li {min-height:36px; display:flex; align-items:center}
+@media (max-width:760px),(pointer:coarse) {
+  .related-work {min-height:44px}
+  .profile-links {column-gap:12px}
+}
+.email-actions {
+  display:flex; justify-content:center; align-items:stretch; flex-wrap:wrap;
+  gap:8px; margin-top:26px;
+}
+.contact-sheet .email-actions a {margin:0; max-width:100%; overflow-wrap:anywhere}
+.contact-sheet .email-actions a:hover {text-decoration:underline; text-underline-offset:4px}
+.copy-email {
+  display:inline-flex; justify-content:center; align-items:center; gap:6px;
+  border:0; border-radius:12px; background:var(--ink); color:white;
+  font-size:13px; letter-spacing:-.02em; min-height:44px; min-width:86px; padding:0 12px;
+}
+.copy-email:hover {background:#353941}
+.copy-email svg>path,.copy-email.copied g {display:none}
+.copy-email.copied svg>path {display:block}
+.contact-sheet .copy-message {font-size:13px; margin-top:12px; color:#314969}
+.copy-message.success {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+@media (max-width:480px) {
+  .email-actions {gap:6px}
+  .contact-sheet .email-actions a {padding:14px 12px; font-size:14px}
+  .copy-email {min-width:76px; padding:0 8px}
+}

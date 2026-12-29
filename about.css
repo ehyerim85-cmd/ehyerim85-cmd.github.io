@@ -1,0 +1,190 @@
+/* About uses the same scrolling desktop and portrait as Home. */
+.about {
+  --view:calc(100dvh - 2 * var(--edge));
+  --bar:67px;
+  --screen:max(550px,var(--view));
+  --portrait-size:1.2;
+  --face:calc(var(--portrait-size) * min(236px,28svh,48vw));
+  --lift:clamp(72px,11.5svh,115px);
+  --muted:#495c75;
+  scroll-padding-block:calc(var(--bar) + 18px) 28px;
+}
+.about-story {
+  position:relative; text-align:center; word-break:keep-all;
+  letter-spacing:-.035em; overflow-wrap:break-word;
+}
+.about-story h2 {color:var(--muted); font-size:16px; font-weight:400; letter-spacing:-.035em}
+.about-story :focus-visible {outline-offset:5px; border-radius:5px}
+.about-story #experience:focus {outline:none}
+.companion {
+  position:relative; height:0; z-index:1; pointer-events:none;
+  top:calc(var(--screen) / 2 - var(--bar));
+}
+.companion .portrait {
+  width:var(--face); top:0; left:50%; transform-origin:49.25% 50%;
+  transform:translate(-49.25%,-50%) translateY(var(--rise,calc(-1 * var(--lift)))) scale(var(--scale,1));
+}
+.portrait-pinned .companion {position:sticky; top:34px; z-index:21}
+.portrait-pinned .mast {background:linear-gradient(100deg,#c4d7ef,#e6eff9 78%,#d3e3f5)}
+.portrait-pinned .portrait {transform:translate(-49.25%,-50%) scale(var(--pin-scale,.2))}
+@media (min-width:761px) and (max-width:875px) {
+  .portrait-pinned .menu {gap:3px}
+  .portrait-pinned .nav-items a {padding-inline:6px}
+  .portrait-pinned .pill {padding-inline:9px}
+}
+.hello {
+  min-height:calc(var(--screen) - var(--bar)); position:relative; display:flex;
+  align-items:center; flex-direction:column;
+  padding:calc(var(--screen) / 2 - var(--bar) + var(--face) / 2 - var(--lift) + clamp(32px,5svh,54px)) 16px 20px;
+}
+.hello h1 {
+  font-size:calc(.93 * clamp(25px,2.25vw,32px)); font-weight:400; line-height:1.21;
+  letter-spacing:-.052em; text-wrap:balance; max-width:660px; color:#11151a;
+}
+#experience {padding-top:clamp(74px,13svh,130px)}
+.timeline {
+  width:min(100% - 36px,1100px); margin:70px auto 0; padding:0; list-style:none;
+  display:grid; gap:14px;
+}
+.timeline li {
+  width:50%; text-align:right; padding-right:24px;
+  justify-self:start;
+}
+.timeline li:nth-child(even) {
+  text-align:left; padding:0 0 0 24px; justify-self:end;
+}
+.timeline details {display:inline-block; vertical-align:top; max-width:100%}
+.timeline summary {
+  font-size:16px; font-weight:500; color:#12151a; letter-spacing:-.035em; cursor:pointer; list-style:none;
+  padding-block:7px; line-height:1.23; text-wrap:balance;
+}
+.timeline summary::-webkit-details-marker {display:none}
+.tenure-dates {white-space:nowrap; font-size:.94em; font-weight:400; font-variant-numeric:tabular-nums; letter-spacing:-.03em}
+.timeline summary:is(:hover,:focus-visible),.timeline details[open] summary {color:#235798}
+.employer {display:block; margin-top:6px; color:#606164; font-size:15px; font-weight:400}
+.employer i {
+  display:inline-grid; width:14px; height:14px; vertical-align:middle;
+  place-items:center; margin-left:5px; position:relative;
+}
+.employer i::before,.employer i::after {content:""; position:absolute; width:10px; height:1px; background:currentColor}
+.employer i::after {transform:rotate(90deg)}
+details[open] .employer i::after {display:none}
+.tenure {width:min(325px,100%); padding:8px 0 16px; font-size:14px; line-height:1.65; text-wrap:pretty}
+.timeline li:nth-child(odd) .tenure {margin-left:auto}
+.timeline li:nth-child(odd) .profile-links {justify-content:flex-end}
+.about-skills {margin-top:clamp(106px,16svh,172px)}
+.skill-dock {
+  --slot:clamp(42px,12.75vw,54px);
+  display:flex; align-items:center; list-style:none; width:fit-content;
+  padding:5px; margin:clamp(28px,5svh,46px) auto 0;
+  border-radius:14px; border:1px solid #ffffffde; background:#ffffff78;
+  box-shadow:0 14px 26px -16px #32456655,0 1px 3px #91a8c51a;
+}
+.skill-dock img {display:block; width:var(--slot); height:auto}
+.skill-dock li {position:relative}
+.skill-dock img[src$="photoshop.png"],.skill-dock img[src$="illustrator.png"] {scale:.92}
+/* Original product marks from about.google/products and higgsfield.ai. */
+.skill-dock img[src$="gemini.png"],.skill-dock img[src$="higgsfield.png"] {
+  height:var(--slot); scale:.8; border-radius:22%;
+}
+.skill-dock img[src$="gemini.png"] {background:white; padding:calc(var(--slot) * .105)}
+.skill-dock li span {
+  display:none; pointer-events:none; position:absolute; bottom:calc(100% + 6px);
+  left:50%; translate:-50% 0; padding:5px 9px; border-radius:7px;
+  font-size:12px; letter-spacing:-.015em; color:white; background:#1f2939; white-space:nowrap;
+}
+.skill-dock img:focus + span {display:block}
+@media (hover:hover) {
+  .skill-dock:has(li:hover) li:not(:hover) img:focus + span {display:none}
+  .skill-dock li:hover img + span {display:block}
+}
+.about-mail {margin-top:58px; padding-bottom:clamp(65px,14svh,140px)}
+.about-mail svg {margin:0 auto 14px; display:block}
+.about-mail .email {display:inline-block; color:#315a91; font-size:15px; padding:8px; text-decoration:underline; text-underline-offset:3px}
+.about-mail a:hover {color:#182c4e}
+@media (max-width:760px) {
+  .about {--bar:70px; --face:calc(var(--portrait-size) * min(202px,25svh,52vw)); --lift:clamp(72px,11.5svh,100px)}
+  .hello {padding-inline:12px}
+  .hello h1 {font-size:calc(.93 * clamp(19px,5.55vw,24px)); max-width:410px; line-height:1.28}
+  .timeline {width:calc(100% - 24px); margin-top:70px; gap:13px}
+  .timeline li {padding-right:8px}
+  .timeline li:nth-child(even) {padding-left:8px}
+  .timeline summary {font-size:14px; overflow-wrap:anywhere}
+  .tenure-dates {display:block; margin-top:3px; font-size:clamp(10px,2.9vw,13px)}
+  .timeline .employer {font-size:13px}
+  .timeline li {min-width:0}
+  .timeline details {width:100%}
+  .tenure {width:calc(200% + 16px); text-align:left}
+  .timeline li:nth-child(even) .tenure {margin-left:calc(-100% - 16px)}
+  .timeline li:nth-child(odd) .profile-links {justify-content:flex-start}
+  .about-mail {padding-bottom:clamp(42px,11svh,110px)}
+  .about footer {gap:26px}
+  .about footer nav {flex-direction:column; align-items:center; gap:0}
+  .about footer nav a {padding:10px 20px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* The introduction passes behind the portrait. Later rows flank it. */
+  .about.tracking .companion {position:sticky; top:50%; z-index:5}
+  /* Leave room for the dock to close above the anchored portrait. */
+  .tracking .about-mail {margin-top:max(280px,calc(var(--face) * .84 + 150px),37svh)}
+  @media (min-width:761px) {
+    .tracking .about-mail {padding-bottom:clamp(24px,calc(68svh - 502px),140px)}
+  }
+  @media (max-width:760px) {
+    .tracking .about-mail {margin-top:max(320px,calc(var(--view) - 470px))}
+  }
+  /* Reserve room for the portrait above the envelope at the end of a short viewport. */
+  @media (max-width:760px) and (max-height:820px) {
+    .about.tracking .about-mail {padding-bottom:clamp(12px,calc(50dvh - 280px),11svh)}
+    .about.tracking footer {
+      --space:clamp(10px,calc(10dvh - 48px),24px);
+      padding-block:var(--space); gap:var(--space);
+    }
+    .about.tracking footer nav {flex-direction:row; flex-wrap:wrap; justify-content:center}
+  }
+  .about-mail svg {transition:transform .25s var(--ease)}
+  .about-mail a:hover svg {transform:translateY(-4px) rotate(-6deg)}
+  .skill-dock img {transition:transform .24s var(--ease)}
+  @media (hover:hover) {
+    .skill-dock li:hover img {transform:translateY(-4px) scale(1.09)}
+  }
+}
+
+/* Reserve the widest detour up front so line breaks stay stable while scrolling. */
+.tracking {--lane:min(124px,14svh); --inset:24px}
+.tracking .timeline details {
+  max-width:calc(100% - var(--lane) + var(--inset));
+  translate:calc(var(--direction, -1) * (var(--lane) - var(--inset)) * var(--bend,0)) 0;
+}
+.tracking .timeline li:nth-child(even) {--direction:1}
+.tracking :is(#experience-label,#skills-label) {
+  width:fit-content; margin-inline:auto;
+  max-width:calc(50% - var(--lane) - 10px);
+  translate:calc(var(--direction, 1) * (50% + var(--lane)) * var(--bend,0)) 0;
+}
+/* Three tools on each side, or four above two on narrow screens. */
+.tracking .skill-dock {--opening:calc((2 * var(--lane) - 10px) * var(--bend,0))}
+@media(min-width:620px) {
+  .tracking .skill-dock li:nth-child(4) {margin-left:var(--opening)}
+}
+@media(max-width:619px) {
+  .skill-dock {
+    display:grid; grid-template-columns:repeat(2,var(--slot)) var(--opening,0px) repeat(2,var(--slot));
+  }
+  .skill-dock li:is(:nth-child(3),:nth-child(6)) {grid-column:4}
+  .skill-dock li:nth-child(5) {grid-column:2}
+  .tracking .skill-dock li:nth-child(5) {translate:calc(-50% * var(--bend,0)) 0}
+  .tracking .skill-dock li:nth-child(6) {translate:calc(50% * var(--bend,0)) 0}
+  .skill-dock li:nth-child(n+5) span {bottom:auto; top:calc(100% + 6px)}
+  .skill-dock li:first-child span {left:0; translate:none}
+  .skill-dock li:nth-child(4) span {left:auto; right:0; translate:none}
+}
+@media(max-width:760px) {
+  .tracking {--lane:calc(var(--portrait-size) * min(14vw,60px)); --inset:8px}
+  .tracking .timeline details {width:calc(100% - var(--lane) + var(--inset))}
+  .tracking .timeline li .tenure {width:100%; margin-inline:0; font-size:13px}
+  .tracking .timeline li:nth-child(odd) .tenure {text-align:right}
+  .tracking .timeline li:nth-child(odd) .profile-links {justify-content:flex-end}
+  .tracking .timeline .profile-links a {font-size:12px; overflow-wrap:anywhere; max-width:100%}
+  .tracking :is(#experience-label,#skills-label) {font-size:14px; text-wrap:balance}
+}

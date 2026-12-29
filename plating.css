@@ -1,0 +1,83 @@
+/* The shared LPC reader owns the page width, type scale, chapter gaps and cover. */
+.plating-project .project-title a.pill {cursor:pointer; background:#252525}
+.plating-project .project-title a.pill:hover {background:#444}
+.plating-doc button:focus-visible {outline:2px solid #304961; outline-offset:3px}
+.plating-doc .wide-photo img {aspect-ratio:var(--case-aspect); object-fit:cover}
+.plating-doc .mystery img {align-self:center}
+.plating-doc .mystery-plan {
+  display:grid; align-content:center; counter-reset:step;
+  border-radius:var(--radius); background:var(--faint); padding:clamp(24px,4cqw,58px);
+}
+.mystery-plan li {position:relative; padding-left:34px; counter-increment:step}
+.mystery-plan li+li {margin-top:24px}
+.mystery-plan li:before {
+  content:counter(step,decimal-leading-zero); font-size:11px; color:#666;
+  position:absolute; top:3px; left:0; font-variant-numeric:tabular-nums
+}
+.mystery-plan li:not(:last-child):after {
+  content:""; width:1px; background:#d6d6d6; position:absolute; left:6px; top:24px; bottom:-17px
+}
+.mystery-plan h4,.order-flow h4 {margin-bottom:10px}
+
+.plating-still,.plating-strip,.plating-contact,.sleeve-lineup {display:block; min-width:0; width:100%; height:auto}
+.plating-still,.sleeve-lineup {border-radius:var(--radius)}
+.plating-doc #approach > .plating-studio {gap:20px}
+
+.banner-pair figcaption strong {margin-bottom:0}
+.order-layout {display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:center; gap:4%}
+.order-flow {display:grid; gap:20px}
+.order-flow li {display:grid; grid-template-columns:27% 1fr; gap:20px; align-items:center}
+.order-flow h4 {margin-bottom:6px}
+.plating-features {display:grid; gap:var(--gap); grid-template-columns:repeat(3,minmax(0,1fr))}
+.plating-features .enlarge {aspect-ratio:900/1512}
+.plating-features .enlarge img {object-position:50% 0}
+.plating-features .enlarge:first-child img {object-position:50% 1.5%}
+/* The card uses the picture source. The shared viewer opens the full-length img.src. */
+.plating-project .viewer:has(> img:not([hidden])[src*="/feature-"]) {
+  max-height:88dvh; overflow:auto; overscroll-behavior:contain; scroll-padding-top:50px
+}
+.plating-project .viewer:has(> img:not([hidden])[src*="/feature-"]) button {
+  position:sticky; top:0; z-index:1; min-height:44px; padding:0 14px
+}
+.plating-project .viewer > img[src*="/feature-"] {width:min(84vw,520px); max-height:none; height:auto}
+@container (max-width:950px) {
+  .order-layout {grid-template-columns:1fr 1fr; gap:24px}
+  .order-flow li {gap:14px}
+  .plating-doc .shoot-credits div {grid-template-columns:80px minmax(0,1fr)}
+}
+@container (max-width:735px) {
+  .mystery,.order-layout {grid-template-columns:minmax(0,1fr)}
+  .plating-doc .mystery-plan {padding:28px 7%}
+  .mystery-plan li {padding-left:27px}
+  .plating-doc .project-scope ol {grid-template-columns:repeat(2,auto); width:fit-content; column-gap:20px}
+  .order-flow li {grid-template-columns:minmax(0,min(29%,112px)) 1fr}
+}
+@container (max-width:580px) {
+  .banner-pair {grid-template-columns:1fr; row-gap:28px}
+  .plating-features {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plating-features .enlarge:first-child {grid-column:1/-1; aspect-ratio:1.1}
+  .plating-features .enlarge:first-child img {object-position:50% 9%}
+  .plating-doc .shoot-credits {gap:10px}
+}
+@container (max-width:280px) {
+  .plating-doc .project-scope ol {column-gap:8px}
+  .order-flow li {grid-template-columns:1fr}
+}
+@media (max-width:760px) {
+  .plating-project .lpc-case .chrome nav a[href] {flex:1 1 0}
+  .plating-project .lpc-case .chrome nav a span[data-short] {display:block; font-size:0}
+  .plating-project .lpc-case .chrome nav a span::after {content:attr(data-short); font-size:10px}
+}
+
+.plating-focus {width:min(100%,650px); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap)}
+.plating-focus a {display:grid; gap:5px; border-top:1px solid #cacaca; padding:14px 0 5px; align-content:start; font-size:12px; line-height:1.55}
+.plating-focus b {font-size:16px; font-weight:500; letter-spacing:-.035em}
+.plating-focus span {color:#555}
+.plating-focus span:first-child {margin-bottom:5px}
+.plating-focus a:is(:hover,:focus-visible) {border-color:currentColor}
+.plating-focus a:is(:hover,:focus-visible) b {text-decoration:underline; text-underline-offset:4px}
+.mystery-plan li:last-child h4 {margin:0}
+@container(max-width:570px) {
+  .plating-focus {grid-template-columns:1fr}
+  .plating-focus a {padding:10px 0 4px; gap:2px}
+}

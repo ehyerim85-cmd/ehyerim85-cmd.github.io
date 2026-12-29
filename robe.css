@@ -1,0 +1,62 @@
+/* Use LPC's shared page insets, text hierarchy, project scope and photo widths. */
+.robe-project .project-title a.pill {cursor:pointer; background:#252525}
+.robe-project .project-title a.pill:hover {background:#444}
+.robe-doc button:focus-visible {outline:2px solid #304961; outline-offset:3px}
+.robe-cover img {object-position:50% 74%}
+.robe-collars .enlarge {aspect-ratio:740/415}
+.robe-collars .enlarge img {object-fit:contain}
+.robe-triptych {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap)}
+.robe-triptych .enlarge {aspect-ratio:2/3}
+.robe-triptych figcaption {margin-top:20px; padding-right:5%}
+.robe-credits {margin-top:24px}
+
+.robe-proof,.robe-edition {display:grid; gap:var(--space); grid-template-columns:minmax(0,1fr)}
+.robe-commerce-head .study-options {
+  justify-self:start; background:var(--faint); border-radius:36px; padding:3px;
+}
+.robe-commerce-head .study-options button {min-width:74px}
+.robe-proof .enlarge img {object-fit:contain}
+.robe-outcome dl {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap)}
+.robe-outcome dt,.robe-edition small {font-size:12px; line-height:1.7; color:#555; letter-spacing:-.018em}
+.robe-outcome dd {font-size:30px; line-height:1.24; letter-spacing:-.045em; margin-top:8px}
+.robe-outcome dd span {font-size:16px; margin-left:.3em}
+.robe-edition small {margin-left:10px}
+.robe-edition:not(.robe-bath) .media-pair {grid-template-columns:2.25fr 1fr}
+.robe-edition:not(.robe-bath) .enlarge:first-child {aspect-ratio:1600/1067}
+.robe-edition:not(.robe-bath) .enlarge:last-child {aspect-ratio:920/1379}
+.robe-bath .enlarge {aspect-ratio:2/3}
+
+@container (max-width:1020px) {
+  .robe-doc .project-scope {flex-direction:column; align-items:start}
+  .robe-doc .project-scope ol {display:grid; grid-template-columns:repeat(3,auto); gap:10px 18px; width:fit-content}
+  .robe-doc .project-scope li::after {display:none}
+}
+@container (max-width:735px) {
+  .robe-doc .project-scope ol {grid-template-columns:repeat(2,auto); gap:10px 12px}
+  .robe-triptych figcaption {margin-top:14px}
+  .robe-credits div {grid-template-columns:72px minmax(0,1fr)}
+  .robe-outcome dd {font-size:24px}
+  .robe-commerce-head .study-options {justify-self:stretch}
+  .robe-commerce-head .study-options button {flex:1; min-width:0; padding:0 4px}
+  .robe-proof .enlarge {aspect-ratio:2/3}
+}
+@container (max-width:580px) {
+  .robe-collars,.robe-proof .media-pair {grid-template-columns:1fr}
+  .robe-triptych {grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:var(--space)}
+  .robe-triptych figure:first-child {grid-column:1/-1}
+  .robe-proof .media-pair .enlarge {aspect-ratio:auto}
+  .robe-proof .enlarge img {position:static; display:block; height:auto}
+}
+@container (max-width:282px) {
+  .robe-doc .project-scope ol {grid-template-columns:1fr}
+}
+@media (max-width:760px) {
+  .robe-project .lpc-case .chrome nav a[href] {flex:1 1 0}
+  .robe-project .lpc-case .chrome nav a span[data-short] {display:block; font-size:0}
+  .robe-project .lpc-case .chrome nav a span::after {content:attr(data-short); font-size:10px}
+}
+
+.robe-doc .robe-results {display:flex; gap:14px; align-items:center; flex-wrap:wrap; padding:10px 0; margin-block:-10px; color:#555; font-size:12px}
+.robe-results b {font-size:16px; letter-spacing:-.04em; font-weight:500; color:#222; margin-left:5px}
+.robe-results span+span:not(:last-child) {border-left:1px solid #d9d5d0; padding-left:14px}
+.robe-results:is(:hover,:focus-visible) b {text-decoration:underline; text-underline-offset:4px}

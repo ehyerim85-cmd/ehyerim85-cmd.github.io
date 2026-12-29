@@ -1,0 +1,136 @@
+/* LPC uses the shared case layout; keep cropped photographs and motion layers intact. */
+.club-doc .project-scope {padding-top:12px; row-gap:12px; line-height:1.55}
+.club-doc .case-brief p+p {margin-top:8px}
+.club-doc .cover-shots,.club-doc .wide-photo .enlarge,.club-doc .end-art .enlarge {aspect-ratio:var(--case-aspect)}
+.cover-bar,.cover-info {display:flex; align-items:center; gap:16px; font-variant-numeric:tabular-nums}
+.cover-bar {justify-content:space-between; margin-top:12px}
+.cover-info {align-items:baseline; font-size:12px; line-height:1.6; color:#454545; letter-spacing:-.018em}
+.cover-count {flex:none; font-size:11px; color:#686868; letter-spacing:0}
+.cover-count b {color:#111; font-weight:500; letter-spacing:0}
+.cover-shots {touch-action:pan-y pinch-zoom}
+.club-doc #approach > div,.club-doc #lookbook,.club-doc #positioning,.club-doc #visual-attitude {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space)
+}
+.club-doc #approach p,.club-doc .idea-note p {line-height:1.7; color:#555}
+.club-doc #strategy {padding:clamp(36px,5cqw,66px) 4%; background:var(--faint)}
+.club-doc #strategy-question {margin-bottom:36px}
+.club-doc #strategy .concept h4 {line-height:1.35; margin:8px 0 12px}
+.club-doc .brand-notes {grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap)}
+.club-doc .brand-notes>div {border-radius:var(--radius); background:var(--faint); padding:clamp(30px,4cqw,56px) 10%}
+.club-doc .brand-notes h4,.club-doc .idea-note h4 {margin-bottom:12px}
+.club-doc .route-choice {gap:10px; line-height:1.4}
+.club-doc .routes i {margin:8px 0}
+.club-doc .routes b {display:block; margin-top:18px; line-height:1.4}
+.club-doc .route-proof {margin-top:10px; cursor:pointer}
+.route-proof img {position:absolute; inset:0; transition:opacity .22s,transform .35s var(--ease)}
+.club-doc #proof-package img:first-child {object-fit:contain}
+.route-choice[aria-pressed=false] + .route-proof img:has(+ img),
+.route-choice[aria-pressed=true] + .route-proof img + img {opacity:0}
+.route-choice[aria-pressed=true] i,.route-choice[aria-pressed=true] ~ b {color:var(--blue); font-weight:500}
+.route-choice[aria-pressed=true] + .route-proof {cursor:zoom-in}
+.routes .proof-zoom {
+  position:absolute; bottom:8px; right:8px; display:none; align-items:center; gap:4px;
+  font-size:11px; background:#fffffff2; color:#181818; padding:6px 9px; border-radius:16px; box-shadow:0 1px 5px #0002
+}
+.route-choice[aria-pressed=true] + .route-proof .proof-zoom {display:flex}
+.route-choice[aria-pressed=true] strong,.club-doc .film-list [aria-pressed=true] strong {
+  color:var(--blue); font-weight:500; text-decoration:underline; text-underline-offset:4px
+}
+@media (hover:hover) {
+  .route-proof:hover img {transform:scale(1.04)}
+  .route-choice:hover strong,.club-doc .film-list button:hover strong {color:var(--blue)}
+}
+
+/* Present each connected pair together; leave a full interval between independent sets. */
+.club-doc .identity-grid {grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:var(--space)}
+.club-doc .identity-grid .enlarge {aspect-ratio:537/410}
+.club-doc .identity-grid figure:first-child img {padding:15%}
+.club-doc .identity-grid figure:last-child img {padding:6%}
+.club-doc .identity-grid figcaption,.club-doc .shoot-grid figcaption {margin-top:20px; padding-right:5%}
+.club-doc figcaption strong {margin-bottom:10px; line-height:1.3}
+.club-doc .shoot-grid,.club-doc .lookbook {gap:var(--space)}
+.club-doc .shoot-grid .wide-photo,.club-doc .shoot-grid .media-pair {margin:0}
+.club-doc .shoot-grid :is(.wide-photo,.armchair-photo) figcaption {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,min(49%,531px)); gap:32px; padding:0
+}
+.club-doc .idea-note {padding-top:20px}
+.club-doc .collage-choices+div {margin-top:calc(32px - var(--space))}
+.club-doc .collage-pair figcaption:not(:has(strong)) {margin-bottom:12px}
+.club-doc .collage-panel p {margin-top:24px}
+.club-doc .art-nav {margin-bottom:28px}
+
+/* Separate the currently playing film from the five controls. */
+.club-doc #films .has-playlist {grid-template-columns:minmax(0,1fr); gap:var(--space)}
+.club-doc #films .has-playlist figure {
+  display:grid; place-items:center; background:var(--faint); aspect-ratio:var(--case-aspect); border-radius:var(--radius)
+}
+.club-doc #films .has-playlist figure[hidden] {display:none}
+.club-doc #films .has-playlist video {
+  width:78%; aspect-ratio:16/10; max-height:max(160px, 100svh - 250px);
+  object-fit:contain; border-radius:0; display:block
+}
+.club-doc .film-list {grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--gap)}
+.club-doc .film-list button {
+  display:grid; grid-template-columns:1fr auto; gap:12px 6px; align-items:center; color:#555;
+  padding:0; min-width:0; background:none; line-height:1.4; border-radius:0
+}
+.club-doc .film-list img {width:100%; grid-column:1/-1; border-radius:calc(var(--radius)/2)}
+.club-doc .film-list span {margin:0}
+.club-doc .film-list strong {letter-spacing:-.018em}
+.club-doc .social-posts {grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:var(--space)}
+.club-doc .social-posts .enlarge:nth-child(-n+2) {grid-column:span 2; aspect-ratio:537/475}
+.club-doc .social-posts .enlarge:nth-child(-n+2) img {padding:8%; object-fit:contain}
+.club-doc .end-art .enlarge img {padding:4%}
+.club-doc .return {align-self:end; font-size:11px; padding:10px 0}
+
+@container (max-width:900px) {
+  .club-doc .shoot-grid :is(.wide-photo,.armchair-photo) figcaption {display:block}
+  .club-doc .case-credits .project-scope {flex-direction:column; align-items:start}
+  .club-doc .project-scope ol {row-gap:10px}
+  .club-doc #strategy {padding:32px 6%}
+  .club-doc #strategy .concept h4 {margin:6px 0 8px}
+}
+@container (max-width:735px) {
+  .club-doc #approach p,.club-doc .idea-note p {line-height:1.68}
+  .club-doc #strategy {padding:28px 5%}
+  .club-doc #strategy-question {margin-bottom:26px}
+  .club-doc .insight-flow {gap:32px}
+  .club-doc .concept:not(:last-child):after {top:calc(100% + 11px)}
+  .club-doc .brand-notes {grid-template-columns:1fr}
+  .club-doc .brand-notes>div {padding:24px 8%}
+  .club-doc .routes {row-gap:32px}
+  .club-doc .route-choice {gap:7px}
+  .cover-bar {flex-direction:column; align-items:stretch; gap:6px}
+  .cover-info {min-height:3.2em; gap:10px}
+  .cover-select {justify-content:center; gap:4px}
+  .cover-select button {width:40px; height:40px}
+  .club-doc .routes i {margin:3px 0}
+  .club-doc .routes b {margin-top:13px}
+  .club-doc .route-proof {margin-top:6px}
+  .club-doc .identity-grid .enlarge {aspect-ratio:1}
+  .club-doc .identity-grid figcaption,.club-doc .shoot-grid figcaption {margin-top:14px}
+  .club-doc .idea-sequence {gap:24px}
+  .club-doc .idea-note {padding-top:0}
+  .club-doc .idea-note h4 {font-size:14px; margin-bottom:6px}
+  .club-doc .collage-choices+div {margin-top:calc(20px - var(--space))}
+  .club-doc .art-nav {margin-bottom:20px}
+  .club-doc #films .has-playlist video {width:84%}
+  .club-doc .film-list {grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:20px}
+  .club-doc .film-list button {gap:8px 2px}
+  .club-doc .social-posts {grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:var(--gap)}
+  .club-doc .social-posts .enlarge:nth-child(-n+2) {grid-column:span 1; aspect-ratio:537/594}
+  .club-doc .end-art .enlarge {aspect-ratio:1.1}
+}
+@container (max-width:380px) {
+  .club-doc .project-scope ol {grid-template-columns:repeat(2,auto)}
+  .club-doc .film-list button {grid-template-columns:1fr; gap:4px}
+  .club-doc .film-list img {margin-bottom:4px}
+}
+@media(max-width:760px) {
+  .club-project .lpc-case .chrome nav a,.club-project .lpc-case .chrome nav a[aria-current] {
+    flex:1; min-width:0; font-size:10px; padding:0 2px; letter-spacing:-.025em; justify-content:center; margin:0
+  }
+  .club-project .lpc-case .chrome nav a:is([href="#campaign"],[href="#details"]) {flex-grow:1.42}
+  .club-project .lpc-case .chrome nav a img {display:none}
+  .club-project .lpc-case .chrome nav a:not([aria-current]) span {display:inline}
+}

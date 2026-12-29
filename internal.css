@@ -1,0 +1,95 @@
+/* Kia: preserve poster proportions and original colors in every comparison. */
+.ki-doc p [lang="en"] {white-space:nowrap}
+.ki-doc .enlarge {border-radius:5px; background:transparent}
+.ki-doc .enlarge img {display:block; position:static; width:100%; height:auto; object-fit:contain}
+.ki-hero {position:relative}
+.ki-hero .enlarge {border-radius:var(--radius)}
+.ki-hero .enlarge :is(img,video) {aspect-ratio:var(--case-aspect); object-fit:cover; object-position:50% 62%}
+.ki-hero video {position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0}
+.ki-hero video.ready {opacity:1}
+.ki-playback {
+  position:absolute; bottom:10px; right:10px; width:34px; height:34px; padding:0;
+  border:0; border-radius:50%; color:white; background:#161618aa
+}
+.ki-playback:not([hidden]) {display:grid; place-items:center}
+.ki-playback:is(:hover,:focus-visible) {background:#161618}
+.ki-playback::before {content:""; margin-left:3px; border:solid transparent; border-width:5px 0 5px 8px; border-left-color:currentColor}
+.ki-playback.playing::before {box-sizing:content-box; width:4px; height:10px; margin:0; border-color:currentColor; border-width:0 2px}
+.ki-doc h4 small,.ki-doc figure small,.ki-doc .ki-library small,.ki-scenes small {
+  font-size:11px; line-height:1.5; color:#696969; letter-spacing:-.018em
+}
+.ki-doc figure small,.ki-doc .ki-library small {display:block; margin-top:12px}
+.ki-doc h4 small {margin-left:9px}
+.ki-doc h4 {margin:0 0 18px}
+.ki-doc .ki-library h4 {margin:0}
+
+.ki-compare,.ki-grid,.ki-applications {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); align-items:start
+}
+.ki-compare {align-self:center; width:min(100%,max(76%,94svh)); gap:32px}
+.ki-compare>div>div {display:grid; grid-template-columns:3.09fr 1fr; grid-template-rows:repeat(3,1fr); gap:8px}
+.ki-compare .enlarge:first-child {grid-row:1/4}
+.ki-compare>div:first-child>div {grid-template-columns:1fr 3.09fr}
+.ki-compare>div:first-child .enlarge:first-child {grid-column:2}
+.ki-compare .ki-swap {display:block; width:100%; border:0; padding:0; overflow:hidden; border-radius:5px; background:transparent}
+.ki-compare button {scroll-margin-block:calc(var(--pin) + 100px) 16px}
+@media (hover:hover) {
+  .ki-compare .ki-swap:hover {outline:2px solid var(--blue); outline-offset:2px}
+}
+/* Keep each set's original proportions steady while its posters trade places. */
+.ki-after img {aspect-ratio:1253/1766}
+.ki-before img {aspect-ratio:1800/2544}
+.ki-compare :is(.enlarge,.ki-swap) img {display:block; width:100%; height:100%; object-fit:cover}
+
+/* The crops in the index point to the four studies below. */
+.ki-scenes {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--gap)}
+.ki-scene {display:block; position:relative; overflow:hidden; aspect-ratio:.7; background:var(--faint); border-radius:var(--radius)}
+.ki-scene img {position:absolute; top:50%; left:50%; max-width:none; height:100%; width:auto; transform:translate(calc(-1 * var(--center)),-50%)}
+.ki-scenes strong {display:flex; justify-content:space-between; align-items:center; margin:16px 0 6px; font-size:16px}
+.ki-scenes a:is(:hover,:focus-visible) strong {text-decoration:underline; text-underline-offset:3px}
+.ki-scenes a:focus-visible {outline-offset:4px}
+.ki-study {display:flex; flex-direction:column; gap:var(--space)}
+.ki-pair {display:grid; grid-template-columns:minmax(0,1.989fr) minmax(0,1fr); align-items:start; gap:var(--gap)}
+.ki-pair h4 {display:flex; align-items:baseline; gap:8px; font-size:13px; margin-bottom:14px}
+.ki-pair h4 small {margin:0}
+.ki-library .enlarge {border-radius:calc(var(--radius)/2); max-width:531px}
+.ki-doc :is(.ki-grid,.ki-applications) .enlarge {
+  display:grid; place-items:center; border-radius:var(--radius); padding:8%; background:var(--faint);
+  grid-template:minmax(0,1fr) / minmax(0,1fr)
+}
+.ki-grid .enlarge {aspect-ratio:537/410}
+.ki-doc :is(.ki-grid,.ki-applications) .enlarge img {height:100%; min-height:0}
+.ki-wall .enlarge {border-radius:var(--radius)}
+.ki-wall .enlarge img {aspect-ratio:var(--case-aspect); object-fit:cover; object-position:center}
+.ki-applications .enlarge {aspect-ratio:537/594}
+.internal-project .viewer img {width:min(86vw,1200px); height:auto; max-height:none}
+.internal-project .viewer button {position:sticky; top:0}
+
+@container (max-width:900px) {
+  .ki-compare {width:100%; gap:var(--gap)}
+  .ki-scenes {grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:28px}
+  .ki-scene {aspect-ratio:1}
+  .ki-scenes a:first-child .ki-scene img {height:143%}
+  .ki-scenes strong {margin:12px 0 4px; font-size:15px}
+}
+@container (max-width:735px) {
+  .ki-doc h4 {margin-bottom:12px}
+  .ki-compare>div>div,.ki-compare>div:first-child>div {grid-template-columns:repeat(3,1fr); grid-template-rows:auto auto; gap:4px}
+  .ki-compare .enlarge:first-child,.ki-compare>div:first-child .enlarge:first-child {grid-column:1/-1; grid-row:auto}
+  .ki-compare h4 small {display:block; margin:5px 0 0}
+  .ki-compare button:focus-visible {outline-offset:1px}
+  .ki-compare :is(.enlarge,.ki-swap) {border-radius:2px}
+  .ki-pair h4 {gap:4px; flex-direction:column; font-size:12px}
+  .ki-pair h4 small {font-size:10px}
+  .ki-doc figure small,.ki-doc .ki-library small {margin-top:10px; font-size:10px}
+  .ki-grid {grid-template-columns:1fr; gap:28px}
+  .ki-doc .ki-grid .enlarge {aspect-ratio:auto; padding:7%; grid-template-rows:auto}
+  .ki-doc .ki-grid .enlarge img {height:auto}
+}
+@media(max-width:760px) {
+  .internal-project .lpc-case .chrome nav a,.internal-project .lpc-case .chrome nav a[aria-current] {padding:0 1px; flex:1; justify-content:center; margin:0; font-size:10px}
+  .internal-project .lpc-case .chrome nav a[href="#typography"] {flex-grow:1.5}
+  .internal-project .lpc-case .chrome nav a[href="#letters"] {flex-grow:1.2}
+  .internal-project .lpc-case .chrome nav a img {display:none}
+  .internal-project .lpc-case .chrome nav a:not([aria-current]) span {display:inline}
+}

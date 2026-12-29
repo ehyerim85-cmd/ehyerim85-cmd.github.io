@@ -1,0 +1,80 @@
+/* The shared LPC reader supplies the chapter rhythm and text sizes. */
+.hanwha-project .project-title a.pill {cursor:pointer; background:#252525}
+.hanwha-project .project-title a.pill:hover {background:#444}
+.hw-doc button:focus-visible {outline:2px solid #304961; outline-offset:3px}
+.hw-doc .case-heading p+p {margin-top:10px}
+.hw-doc .hw-cover .enlarge {aspect-ratio:2.75}
+.hw-cover .enlarge img {object-position:50% 57%}
+.hw-doc .hw-original img {position:static; height:auto; object-fit:contain}
+.hw-doc :is(.hw-logos,.hw-palette) {list-style:none; padding:0; margin:0}
+.hw-logos,.hw-palette,.hw-types {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap)
+}
+
+/* Each of the original proportion drawings is independently legible and zoomable. */
+.hw-logos {column-gap:5%; row-gap:38px}
+.hw-logos li {text-align:center; color:#555; font-size:12px; line-height:1.5}
+.hw-logos .enlarge {aspect-ratio:1000/825; margin-bottom:16px; background:#fff; border-radius:0}
+.hw-logos .enlarge img {object-fit:contain}
+.hw-logos li:first-child img {padding:0 6% 11%}
+.hw-palette {max-width:880px; width:100%; align-self:center}
+.hw-palette li {font-size:16px; letter-spacing:-.03em; text-align:center}
+.hw-palette i {display:block; margin:0 auto 20px; width:min(79%,178px); aspect-ratio:1; border-radius:50%}
+.hw-palette small,.hw-types figcaption,.hw-packages small {
+  font-size:12px; letter-spacing:-.018em; color:#555; line-height:1.6
+}
+.hw-palette small {display:block; font-variant-numeric:tabular-nums; margin-top:4px}
+
+/* Show the actual type on the VIP label, including in the shared zoom viewer.
+   Coordinates are relative to the 2800 x 1180 artwork on slide 6. */
+.hanwha-project .art-print {
+  --ratio:4; --sheet-w:calc(2800 / var(--w) * 100%);
+  --left:calc(-100% * var(--x) / var(--w)); --top:calc(-400% * var(--y) / var(--w))
+}
+.hw-type-one {--x:656; --y:65; --w:680}
+.hw-type-two {--x:679; --y:371; --w:968}
+.hw-type-three {--x:670; --y:746; --w:1292}
+.hw-types .enlarge {border-radius:8px}
+.hw-types figcaption strong {margin-bottom:4px}
+.hanwha-project .viewer .art-print {width:min(82vw,840px,260dvh)}
+
+.hw-sticker {display:grid; grid-template-columns:minmax(0,2.35fr) minmax(218px,1fr); align-items:center; gap:5%}
+.hw-sticker dl>div {
+  display:grid; grid-template-columns:42% 1fr; align-items:baseline;
+  padding-block:16px; border-top:1px solid #e6e6e6; font-size:12px; line-height:1.55
+}
+.hw-sticker dl>div:last-child {border-bottom:1px solid #e6e6e6}
+.hw-sticker dt {display:flex; align-items:baseline; gap:14px}
+.hw-sticker dt span {font-size:11px; color:#767676; font-variant-numeric:tabular-nums}
+.hw-sticker dd {color:#555}
+.hw-packages {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap)}
+.hw-packages .enlarge {aspect-ratio:1554/980}
+.hw-packages figcaption {padding-right:6%; margin-top:20px}
+.hw-packages small {margin-left:8px}
+
+@container (max-width:900px) {
+  .hw-doc .project-scope ol {width:fit-content; display:flex; flex-wrap:wrap; justify-content:start; gap:10px 16px}
+  .hw-doc .project-scope li::after {display:none}
+  .hw-sticker {grid-template-columns:minmax(0,1fr); gap:24px}
+  .hw-sticker dl>div {padding-block:12px}
+}
+@container (max-width:735px) {
+  .hw-doc .hw-cover .enlarge {aspect-ratio:1.28}
+  .hw-logos {grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:24px}
+  .hw-logos .enlarge {margin-bottom:10px}
+  .hw-palette i {width:84%; margin-bottom:12px}
+  .hw-palette li {font-size:14px}
+  .hw-palette small {font-size:10px}
+  .hw-types,.hw-packages {grid-template-columns:minmax(0,1fr); gap:28px}
+  .hw-types figure {width:min(100%,440px); margin-inline:auto}
+  .hw-types figcaption,.hw-packages figcaption {margin-top:12px}
+  .hw-packages figcaption {padding-right:0}
+  .hw-packages .enlarge img,.hw-doc .hw-original img {height:auto; position:static}
+  .hw-packages .enlarge {aspect-ratio:auto}
+  .hw-sticker dt {gap:10px}
+}
+@media (max-width:760px) {
+  .hanwha-project .lpc-case .chrome nav a[href] {flex:1 1 0}
+  .hanwha-project .lpc-case .chrome nav a span[data-short] {display:block; font-size:0}
+  .hanwha-project .lpc-case .chrome nav a span::after {content:attr(data-short); font-size:10px}
+}

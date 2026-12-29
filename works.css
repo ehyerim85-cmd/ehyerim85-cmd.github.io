@@ -1,0 +1,88 @@
+.work-filters {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  gap:8px; margin:34px 12px 18px; font-size:13px; letter-spacing:-.02em;
+}
+.work-filters [role=group] {display:flex; align-items:center; gap:6px}
+.work-filters button {
+  min-width:56px; min-height:44px; padding:0 17px; border:0; border-radius:24px;
+  background:rgba(255,255,255,.65); color:#34445b; letter-spacing:-.02em; touch-action:manipulation;
+}
+.work-filters button:hover {background:white}
+.work-filters button[aria-pressed=true] {background:var(--ink); color:white}
+.work-filters output {padding-inline:6px; color:#3d506b; font-variant-numeric:tabular-nums}
+.work-filters + .work-grid {padding-top:0}
+@media (max-width:760px) {
+  .work-filters {margin:24px 12px 14px}
+  .work-filters [role=group] {gap:4px}
+  .work-filters button {min-width:44px; padding:0 clamp(9px,2.9vw,14px)}
+  .work-filters output {padding-inline:0}
+}
+
+.work-grid .work-card { border-radius:16px 16px 4px 4px; scroll-margin-top:88px }
+/* Override the shared card zoom only on Works. The image stays stationary inside the tilting box. */
+.work-grid .work-card .thumbnail img { transform:none; transition:none }
+/* Use the Works portrait frame and crop in both lists. Hover stays list-specific. */
+:is(.work-grid,.more) .thumbnail { aspect-ratio:1348/1500 }
+:is(.work-grid,.more) .robe .thumbnail img { object-position:50% 85% }
+:is(.work-grid,.more) .ppaf .thumbnail img { object-position:50% 64% }
+:is(.work-grid,.more) .luminous .thumbnail img { object-position:50% 0 }
+:is(.work-grid,.more) .cool-enough .thumbnail img { object-position:50% 85% }
+
+/* Present complete sheets on a quiet mat, clear of the permanent touch arrow. */
+:is(.work-grid,.more) .creative-proposals .thumbnail { background:#e5e2dd }
+:is(.work-grid,.more) .kia .thumbnail { background:#082328 }
+:is(.work-grid,.more) :is(.creative-proposals,.kia) .thumbnail img {
+  width:auto; height:88%; margin-inline:auto; position:relative; top:6%;
+  box-shadow:0 5px 20px #111b321f, 0 1px 2px #111b321a;
+}
+:is(.work-grid,.more) .creative-proposals .thumbnail img {
+  top:9%; height:min(82%, calc(91% - 56px));
+}
+/* Match Overview's 3:4 prints by width, keeping the fan still inside the tilting box. */
+:is(.work-grid,.more) .content-design .thumbnail { background:#deebf7 }
+:is(.work-grid,.more) .content-design .thumbnail img {
+  position:absolute; inset:0; margin:auto; width:calc(74% * .75 / 1.52); height:auto;
+  border-radius:4px; box-shadow:0 6px 15px #121c3526, 0 1px 2px #161c3514;
+}
+:is(.work-grid,.more) .content-design .thumbnail img:first-of-type { translate:-50% 5%; rotate:-10deg }
+:is(.work-grid,.more) .content-design .thumbnail img:nth-of-type(2) { translate:50% 5%; rotate:10deg }
+:is(.work-grid,.more) .content-design .thumbnail img:last-of-type { translate:0 -3% }
+:is(.work-grid,.more) :is(.plating,.illimite,.fashion) .thumbnail img { object-fit:contain }
+:is(.work-grid,.more) .plating .thumbnail { background:#fafafa }
+:is(.work-grid,.more) .illimite .thumbnail { background:#ccc }
+:is(.work-grid,.more) .fashion .thumbnail { background:#211d1c }
+@media (max-width:760px) {
+  :is(.work-grid,.more) .content-design .thumbnail img { width:calc(75% * .75 / 1.72) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .work-grid .work-card.is-previewing .thumbnail {
+    animation:works-tilt 460ms ease-in-out;
+  }
+}
+@keyframes works-tilt {
+  0%,100% { transform:none }
+  20% { transform:rotate(-.9deg) }
+  46% { transform:rotate(.7deg) }
+  70% { transform:rotate(-.35deg) }
+  87% { transform:rotate(.12deg) }
+}
+.work-grid .card-line {
+  position:absolute; bottom:14px; left:14px; max-width:calc(100% - 74px);
+  display:flex; align-items:center; min-height:38px; padding:7px 12px;
+  border-radius:8px; background:rgba(255,255,255,.96); color:var(--ink);
+  font-size:13px; line-height:1.45; letter-spacing:-.025em; word-break:keep-all;
+  pointer-events:none; opacity:0; transform:translateY(6px);
+  transition:opacity .2s, transform .32s var(--ease);
+}
+.work-grid .work-card.is-previewing :is(.card-line,.thumbnail span) {
+  opacity:1; transform:none;
+}
+@media (min-width:761px) and (hover:hover) {
+  .work-grid .work-card:not(.is-previewing) .thumbnail span { opacity:0 }
+}
+@media (max-width:760px) {
+  .work-grid .card-line { font-size:12px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .work-grid .work-card .card-line, .work-grid .work-card .thumbnail span { transform:none; transition:none }
+}

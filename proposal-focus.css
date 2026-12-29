@@ -1,0 +1,132 @@
+.plastic-reimagined .thumbnail {--focus:76% 50%}
+.featured-proposal:not([hidden]) {
+  display:grid; grid-column:1/-1; grid-template-columns:58% 1fr; gap:5%;
+  align-items:center; padding-bottom:var(--space); border-bottom:1px solid #e8e9eb;
+}
+.featured-copy .proposal-name {margin-top:0}
+.featured-copy .proposal-name h2 {font-size:30px}
+.featured-copy strong {display:block; font-size:16px; margin:28px 0 8px; line-height:1.45}
+.featured-copy p {margin-top:6px}
+.proposal-focus :is(.sheet-link,.direction-cut,.selection-links a,.archive-tools a,.key-sheets a,.proposal-summary a):focus-visible,
+.proposal-focus button:focus-visible {outline:2px solid #42536d; outline-offset:4px; border-radius:4px}
+.proposal-focus .case-lead {gap:22px}
+.proposal-focus .case-lead h2 {max-width:100%}
+.proposal-focus .case-lead p {max-width:46em}
+.proposal-focus .proposal-summary ol {gap:26px}
+.proposal-focus .proposal-summary h4 {margin-bottom:6px}
+.proposal-focus .proposal-summary h4 span {color:#757b84}
+.proposal-focus .proposal-summary a:hover h4 {text-decoration:underline; text-underline-offset:4px}
+.proposal-focus .proposal-doc :is(h4 small,.street-study small,.direction-cut div>span) {
+  font-size:11px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; color:#606974;
+}
+
+/* The sequence distinguishes the material journey from the reference / footage pairs. */
+.ocean-project #overview {gap:36px}
+.material-route {display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap)}
+.material-route .material-frame {border-radius:var(--radius); overflow:hidden; aspect-ratio:1.8; background:var(--faint)}
+.material-frame img {display:block; width:100%; height:100%; object-fit:cover}
+.material-route li:not(:last-child) img {height:123%; object-position:50% center}
+.material-route h4 {display:flex; gap:10px; align-items:baseline; margin:16px 0 7px}
+.material-route p {padding-right:5%}
+.ocean-project .effect-controls button {width:38px; height:38px}
+.ocean-project .example-choices button {min-height:40px}
+.ocean-project #effects {gap:clamp(44px,5.4cqw,76px)}
+.ocean-project #effects .effect-head p {max-width:50em}
+.ocean-project .effect-index {margin-block:20px 14px}
+.ocean-project .proposal-summary a {display:block}
+.ocean-project .effect-study + .effect-study {border-top:1px solid #e8e9eb; padding-top:clamp(32px,4cqw,56px)}
+.ocean-project .effect-index {flex-wrap:wrap}
+
+/* Selection is a comparison of the source pages, then a link into the original deck. */
+.street-doc .street-study {display:block; margin-top:24px}
+.street-study img {display:block; width:100%; aspect-ratio:16/9; border-radius:var(--radius); margin-bottom:10px}
+.street-doc .sheet-link:is(:hover,:focus-visible,[aria-current]) img {outline:none}
+.street-doc .sheet-link:is(:hover,:focus-visible,[aria-current]) :is(h4,small) {color:#14191f}
+.street-doc .sheet-link[aria-current] small {text-decoration:underline; text-underline-offset:4px}
+.street-doc .proposal-preview {--room:154px}
+.street-doc #highlights {min-height:calc(var(--visible-height, 0px) - 32px)}
+.street-doc .sheet-note {padding-block:3px; min-height:46px}
+.street-doc .selection-links,.archive-tools:not([hidden]) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:0 20px; font-size:12px;
+  letter-spacing:-.02em; border-top:1px solid #e7e9ec;
+}
+.street-doc .selection-links a {display:flex; gap:6px; align-items:baseline; padding:14px 0; color:#575e69}
+.selection-links a small {font-size:10px; font-variant-numeric:tabular-nums}
+.street-doc .selection-links a:is(:hover,[aria-current]) {color:#111; text-decoration:underline; text-underline-offset:4px}
+.selection-links button,.archive-tools button,.archive-tools select {
+  padding:0; font:inherit; color:#293440; letter-spacing:inherit; border:0; background:none; min-height:42px;
+}
+.selection-links button,.archive-tools a {margin-left:auto}
+.selection-links button::before,.archive-tools button::before {content:"▶"; margin-right:6px; font-size:9px}
+.archive-tools button[aria-pressed=true]::before {content:"Ⅱ"}
+.street-doc .proposal-preview:not(.is-reel) .selection-links {display:none}
+.street-doc .sheet-caption {word-break:keep-all}
+.street-doc .proposal-summary .sheet-link p {word-break:keep-all}
+
+/* HERA's four image bands are crops of the actual film proposals. Keep sheets intact below. */
+.hera-doc #summary {gap:32px}
+.direction-cut {
+  display:grid; grid-template-columns:minmax(0,1.8fr) minmax(242px,1fr); align-items:center;
+  column-gap:4%; border-radius:8px;
+}
+.hera-doc .direction-cuts {gap:clamp(32px,3.7cqw,50px)}
+.direction-cut .filmstrip {
+  display:block; position:relative; overflow:hidden; aspect-ratio:7.25; border-radius:6px;
+}
+.direction-cut .filmstrip img {
+  display:block; position:absolute; max-width:none; width:103.25%; height:auto; left:0; top:-208%;
+}
+.direction-cut[href="#sheet-35"] .filmstrip img {top:-160.2%}
+.direction-cut div>span {display:inline-block; margin-top:8px}
+.hera-doc .proposal-preview {--room:108px}
+.hera-doc #highlights {min-height:calc(var(--visible-height, 0px) - 80px)}
+.hera-doc .archive-tools {margin-top:12px; min-height:44px; font-variant-numeric:tabular-nums}
+.archive-tools select {cursor:pointer}
+.archive-tools :is(a,button):hover {text-decoration:underline; text-underline-offset:4px}
+.archive-tools a {padding:14px 0}
+.hera-doc .reading-track {overscroll-behavior-y:auto}
+/* The nested viewer has no header of its own. */
+.hera-doc .reading-track .preview-page[id] {scroll-margin-top:0}
+.hera-doc .key-sheets {display:none}
+
+@container (max-width:900px) {
+  .featured-proposal:not([hidden]) {grid-template-columns:1fr 1fr; gap:4%}
+  .featured-copy .proposal-name h2 {font-size:24px}
+  .featured-copy strong {margin-top:16px}
+  .direction-cut {grid-template-columns:1fr; row-gap:14px}
+  .direction-cut div>span {margin-top:4px}
+  .street-doc .street-study {max-width:535px}
+}
+@container (max-width:735px) {
+  .featured-proposal:not([hidden]) {grid-template-columns:1fr; gap:18px}
+  .featured-copy strong {margin:12px 0 0; font-size:15px}
+  .featured-copy .tag {display:none}
+  .proposal-focus .case-lead {gap:20px}
+  .proposal-focus .case-lead h2 {line-height:1.26}
+  .ocean-project #overview {gap:24px}
+  .ocean-project .case-lead {gap:16px}
+  .material-route {grid-template-columns:1fr; row-gap:14px}
+  .material-route li {display:grid; grid-template-columns:36% 1fr; gap:5px 14px}
+  .material-route .material-frame {grid-row:1/3; width:100%; aspect-ratio:1.12; align-self:center}
+  .material-route h4 {font-size:15px; align-self:end; margin:0; gap:6px}
+  .material-route p {padding:0; line-height:1.5}
+  .ocean-project .effect-head h4 {font-size:15px}
+  .ocean-project .effect-controls button {width:35px; height:35px}
+  .ocean-project .effect-index {margin-block:13px}
+  .ocean-project .effect-index > span {white-space:nowrap}
+  .street-doc .sheet-note {min-height:88px; align-content:start}
+  .street-doc .selection-links {gap:0 14px; font-size:11px; min-height:86px; align-content:start}
+  .street-doc .selection-links a {gap:3px}
+  .street-doc .selection-links button {margin:0}
+  .street-doc .sheet-thumb small {white-space:nowrap}
+  .hera-doc .archive-tools {gap:0 12px; font-size:11px}
+  .hera-doc .direction-cuts {gap:34px}
+  .hera-doc .direction-cut h4 {font-size:16px}
+  .hera-doc .filmstrip {border-radius:4px}
+  .hera-doc .proposal-preview.is-reel .key-sheets {display:grid; margin-top:20px; padding-inline:10px}
+  .key-sheets a {min-height:46px; display:flex; gap:12px; align-items:center; border-top:1px solid #e7e9ec; font-size:12px; letter-spacing:-.02em; color:#535d69}
+  .key-sheets small {font-size:10px; font-variant-numeric:tabular-nums}
+  .key-sheets a span {margin-left:auto}
+  .key-sheets a[aria-current] {color:#111; font-weight:500}
+  .key-sheets a[aria-current] small {text-decoration:underline; text-underline-offset:4px}
+}

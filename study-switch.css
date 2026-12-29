@@ -1,0 +1,99 @@
+/* Controls are separate from the image buttons, which always open the viewer. */
+.study-options {
+  display:flex; align-items:center; gap:4px;
+  font-size:12px; letter-spacing:-.02em;
+}
+.study-options button {
+  position:relative; min-height:44px; padding:0 16px; touch-action:manipulation;
+  color:#52565b; background:transparent; border:0; border-radius:24px; white-space:nowrap;
+  letter-spacing:inherit;
+}
+.study-options button:hover {color:#111; background:#eceef0}
+.study-options button[aria-pressed=true] {color:white; background:var(--ink)}
+.study-options button:focus-visible {outline:2px solid #345ea6; outline-offset:2px}
+
+/* Plating. Keep the entire field of view, including the shorter outer rows
+   of the original contact sheet. The two photos do not share a camera angle. */
+.dish-study {margin-top:32px; container-type:inline-size}
+.dish-study .study-options {
+  display:grid; width:fit-content; grid-template-columns:repeat(6,1fr);
+  gap:2px; padding:3px; background:#f5f6f7; border-radius:26px;
+}
+.dish-pair h4 {
+  display:flex; align-items:baseline; gap:12px; font-size:16px; font-weight:500;
+  letter-spacing:-.035em; margin:24px 0 14px;
+}
+.dish-pair small {color:#686b70; font-size:11px; font-variant-numeric:tabular-nums; letter-spacing:0}
+.dish-pair .pictures {margin:0}
+.dish-pair figure {display:grid; grid-template-rows:1fr auto}
+.dish-pair .enlarge {display:grid; align-items:center; background:#f6f6f6}
+.dish-pair figcaption {color:#55595e; font-size:12px; line-height:1.55}
+.dish-study .art-print,.frame:has(.dish-study) .viewer .art-print {
+  display:block; position:relative; width:100%; aspect-ratio:var(--ratio); overflow:hidden;
+}
+.dish-study .art-print img,.frame:has(.dish-study) .viewer .art-print img {
+  position:absolute; top:var(--top); left:var(--left); width:var(--sheet-w); height:auto;
+  max-width:none; max-height:none; margin:0;
+}
+.frame:has(.dish-study) .viewer .art-print {
+  clear:both; margin:auto; width:min(84vw, 72dvh * var(--ratio), 1000px);
+}
+.frame:has(.dish-study) .viewer > img {width:min(84vw,1000px)}
+@container (max-width:560px) {
+  .dish-study .study-options {width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); border-radius:20px}
+  .dish-study .study-options button {padding:0 4px}
+  .dish-pair h4 {font-size:15px; margin:20px 0 12px}
+  .dish-pair .pictures {grid-template-columns:1fr; gap:18px}
+}
+
+/* One closed box and one open box share the stage. The stack is a separate photo. */
+.box-stage {position:relative; background:var(--faint); border-radius:var(--radius)}
+.box-pair .enlarge {max-height:58svh}
+.box-stage .study-options {
+  position:absolute; top:14px; left:50%; transform:translateX(-50%); z-index:1;
+  width:max-content; padding:3px; background:white; border-radius:28px;
+}
+.box-stage .enlarge {display:grid; place-items:center}
+.box-stage .art-print {width:min(84%, 100% - 66px, 58svh - 78px); margin-top:56px}
+.box-stage #box-open img {padding:68px 6% 4%}
+@container (max-width:735px) {
+  .box-pair {grid-template-columns:1fr}
+  .box-stage .study-options {top:9px}
+  .box-stage .enlarge {max-height:450px}
+  .box-stage .art-print {width:min(84%, 100% - 66px, 370px)}
+  .box-pair > figure .enlarge {aspect-ratio:1.65}
+}
+
+/* Original symbols from the Logo Concept sheet, shown at the same optical size. */
+.lu-meaning {
+  display:grid; align-items:center; grid-template-columns:1fr minmax(0,49%); gap:32px;
+  margin-bottom:16px;
+}
+.lu-meaning .study-options {gap:clamp(12px, 2cqw, 32px)}
+.lu-meaning .study-options button {
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  border-radius:0; padding:6px 4px; min-width:64px; min-height:52px;
+  background:white; color:#686868;
+}
+.lu-meaning .study-options button:is(:hover,[aria-pressed=true]) {color:#121212}
+.lu-meaning .study-options button[aria-pressed=true] {box-shadow:inset 0 -3px var(--yellow); font-weight:500}
+.lu-meaning svg {height:30px; width:auto; overflow:hidden; flex:none}
+.lu-meaning button:nth-child(2) svg {height:22px}
+.lu-meaning button:nth-child(3) svg {height:26px}
+.lu-meaning strong {display:block; margin-bottom:3px; font-size:14px; line-height:1.4; color:#141414}
+@container (max-width:900px) {
+  .lu-meaning {grid-template-columns:1fr; gap:16px; margin-bottom:12px}
+  .lu-meaning .study-options {justify-content:space-between; gap:6px; max-width:340px}
+  .lu-meaning .study-options button {gap:6px}
+  .lu-meaning [aria-live] {min-height:64px}
+}
+@container (max-width:380px) {
+  .lu-meaning .study-options button {
+    flex:1; display:grid; grid-template-rows:30px auto; justify-items:center;
+    gap:8px; padding:6px 0 12px; min-width:0;
+  }
+  .lu-meaning .study-options {align-items:stretch}
+}
+@media (forced-colors:active) {
+  .study-options button[aria-pressed=true] {border:2px solid Highlight}
+}

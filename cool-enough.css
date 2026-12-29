@@ -1,0 +1,143 @@
+/* Typography, cover, credits and chapter spacing come from the LPC case layout. */
+.cool-doc button:focus-visible {outline:2px solid #304961; outline-offset:3px}
+.cool-doc #cut-1 img {object-position:50% 94%}
+.cool-doc #cut-2 img {object-position:50% 57%}
+.cool-doc #cut-3 img {object-position:50% 64%}
+.cool-development .enlarge {aspect-ratio:537/410}
+.cool-development figure:first-child img {object-position:50% 100%}
+.cool-development figure:last-child img {object-position:22% 50%}
+.cool-development figcaption {margin-top:20px; padding-right:5%}
+.cool-stills {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--gap)}
+.cool-stills .enlarge {aspect-ratio:1.625}
+.cool-source {display:block; margin-top:12px; font-size:11px; color:#666}
+.cool-pack > .enlarge {aspect-ratio:537/594}
+.cool-spec {
+  display:flex; flex-direction:column; justify-content:center;
+  padding:clamp(24px,4cqw,64px); background:var(--faint); border-radius:var(--radius);
+}
+.cool-product {font-size:16px; letter-spacing:-.045em; margin-bottom:24px}
+.cool-drawings {display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center}
+.cool-drawings .enlarge {aspect-ratio:1.3; background:white}
+.cool-drawings .enlarge img {object-fit:contain; mix-blend-mode:multiply; padding:10%; filter:contrast(1.65) grayscale(1)}
+.cool-drawings > span {margin-bottom:22px}
+.cool-drawings figcaption {margin-top:9px}
+.cool-doc .cool-drawings figcaption strong {font-size:12px; text-align:center; margin:0; color:#555}
+.cool-spec dl {display:grid; grid-template-columns:1fr 1fr; gap:12px; border-top:1px solid #dce0e2; padding-top:20px; margin-top:24px}
+.cool-spec dt {font-size:11px; color:#555f66}
+.cool-spec dd {font-size:clamp(26px,2.6cqw,38px); letter-spacing:-.06em; margin-top:7px; line-height:1}
+
+.cool-kit {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap)}
+.cool-kit > figure .enlarge {aspect-ratio:1.38}
+.cool-kit > figure img {object-position:24% 0; transform:scale(1.15); transform-origin:24% 0}
+.cool-doc .study-options {
+  display:grid; grid-auto-columns:1fr; grid-auto-flow:column; gap:2px;
+  padding:3px; border-radius:28px; background:var(--faint); margin-bottom:14px;
+}
+.cool-doc .study-options button {padding:0 4px}
+.cool-selector .enlarge {aspect-ratio:1.65}
+#cool-bag img {object-position:50% 53%}
+.cool-selector figcaption {min-height:6em; font-size:12px; color:#555; line-height:1.7; letter-spacing:-.018em}
+.cool-soap {display:grid; grid-template-columns:1.48fr 1fr 1.18fr; gap:var(--gap)}
+.cool-soap > .enlarge:nth-child(2) {aspect-ratio:1300/1581}
+.cool-archive {display:flex; flex-direction:column}
+.cool-archive > div:last-child {display:grid; flex:1}
+.cool-archive .enlarge {min-height:100px}
+.cool-archive #cool-box img {object-fit:contain; background:white}
+.cool-archive #cool-stand img {object-position:50% 75%}
+.cool-slippers {display:grid; grid-template-columns:2.93fr 1fr; gap:var(--gap)}
+.cool-slippers .enlarge:first-child {aspect-ratio:1797/915}
+
+/* Keep the extra photographs in a single selectable row. */
+.cool-lookbook .study-options,.cool-prints .study-options {width:min(100%,330px); margin:0 auto 22px}
+.cool-strip {display:grid; gap:var(--gap); grid-template-columns:1fr 1.85fr 1fr 1.15fr}
+.cool-strip .enlarge {height:clamp(145px,19cqw,280px)}
+#cool-objects {grid-template-columns:1fr 1fr}
+#cool-reflections {grid-template-columns:1fr 1fr 1fr 1.5fr}
+#cool-objects .enlarge {height:clamp(145px,25cqw,380px)}
+.cool-sides {display:none; border:0; padding:0; margin:0; min-width:0}
+.cool-paper {
+  display:flex; justify-content:center; align-items:center; gap:4cqw;
+  padding:clamp(26px,3.1cqw,52px) 0; border-radius:var(--radius);
+  background:var(--faint);
+}
+.cool-paper .enlarge {
+  width:auto; height:clamp(185px,min(29cqw,39svh),445px); border-radius:0;
+  background:white; box-shadow:0 1px 2px #1c242e1c, 2px 4px 7px #1c242e12, 7px 15px 23px -8px #1c242e30;
+}
+.cool-paper .enlarge img {position:static; object-fit:contain; width:auto; height:100%}
+.cool-prints figcaption {
+  display:flex; gap:8px 20px; align-items:baseline; color:#53595e; font-size:12px;
+  letter-spacing:-.018em; line-height:1.65; min-height:2em;
+}
+.cool-prints figcaption strong {font-size:13px; font-weight:500; letter-spacing:-.015em; margin:0; flex:none}
+.cool-insert {gap:5%; padding:5%}
+.cool-insert .enlarge {width:47.5%; height:auto; aspect-ratio:1700/1228}
+.cool-insert .enlarge img {width:100%}
+@media (prefers-reduced-motion:no-preference) {
+  .cool-prints figure .cool-paper .enlarge {animation:cool-turn .42s cubic-bezier(.19,.72,.27,1)}
+  @keyframes cool-turn {
+    from {transform:perspective(1300px) rotateY(-79deg)}
+    to {transform:perspective(1300px) rotateY(0)}
+  }
+}
+
+@container (max-width:900px) {
+  .cool-stills {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cool-prints figcaption {display:grid; grid-template-columns:1fr; gap:4px}
+  .cool-soap {grid-template-columns:1.4fr 1fr}
+  .cool-archive {grid-column:1/-1; display:grid; grid-template-columns:1fr 2.4fr; gap:var(--gap)}
+  .cool-archive .study-options {grid-auto-flow:row; grid-template-rows:repeat(3,1fr); align-self:center; margin:0}
+  .cool-archive .enlarge {aspect-ratio:1.7}
+}
+@container (max-width:735px) {
+  .cool-development .enlarge {aspect-ratio:1}
+  .cool-development figcaption {margin-top:14px}
+  .cool-pack,.cool-kit {grid-template-columns:1fr; gap:24px}
+  .cool-spec {padding:20px}
+  .cool-product {margin-bottom:12px}
+  .cool-drawings .enlarge {aspect-ratio:1.7}
+  .cool-drawings .enlarge img {padding:6%}
+  .cool-spec dl {padding-top:16px; margin-top:16px}
+  .cool-kit > figure .enlarge {aspect-ratio:1.6}
+  .cool-kit > figure img {transform:scale(1.08)}
+  .cool-selector .study-options {margin-bottom:10px}
+  .cool-selector figcaption {margin-top:12px; min-height:0}
+  .cool-selector .enlarge {aspect-ratio:1.75}
+  .cool-lookbook .study-options {margin-bottom:14px}
+  .cool-strip,#cool-reflections {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cool-strip .enlarge,#cool-objects .enlarge {height:clamp(115px,39cqw,185px)}
+  #cool-reflections .enlarge:nth-child(3) img {object-position:50% 78%}
+  .cool-prints .study-options {margin-bottom:0}
+  .cool-prints figcaption {margin-top:12px}
+  .cool-sides {display:flex; justify-content:center; gap:8px}
+  .cool-sides label {position:relative; cursor:pointer}
+  .cool-sides input {position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer}
+  .cool-sides span {display:grid; place-items:center; min-width:54px; height:44px; font-size:12px; color:#656a70}
+  .cool-sides input:checked + span {text-decoration:underline; text-underline-offset:5px; color:var(--ink); font-weight:500}
+  .cool-sides input:focus-visible + span {outline:2px solid #304961; outline-offset:-3px; border-radius:8px}
+  .cool-prints .cool-paper {height:min(94cqw,420px); padding:0}
+  .cool-prints .cool-paper .enlarge {height:85%}
+  .cool-prints .cool-paper .enlarge:last-child {height:auto; width:87%; max-width:505px}
+  .cool-prints .cool-paper .enlarge:last-child img {width:100%; height:auto}
+  .cool-prints:has(input[value="back"]:checked) .cool-paper .enlarge:first-child,
+  .cool-prints:has(input[value="front"]:checked) .cool-paper .enlarge:last-child {display:none}
+}
+@container (max-width:580px) {
+  .cool-insert {flex-direction:column; padding:9% 0; gap:22px}
+  .cool-insert .enlarge {width:82%}
+  .cool-slippers {grid-template-columns:1.95fr 1fr; align-items:center}
+  .cool-slippers .enlarge:last-child {aspect-ratio:1000/1491}
+  .cool-soap {grid-template-columns:1fr 1fr}
+  .cool-soap > .enlarge:first-child {grid-column:1/-1; aspect-ratio:1.89}
+  .cool-archive {display:flex; grid-column:auto; flex-direction:column; gap:6px}
+  .cool-archive .study-options {grid-auto-flow:column; grid-template-rows:auto; align-self:stretch; font-size:11px; gap:0; padding:2px}
+  .cool-archive .study-options button {padding:0}
+  .cool-archive .enlarge {aspect-ratio:auto}
+}
+@media (max-width:760px) {
+  .cool-project .lpc-case .chrome nav a[href] {flex:1 1 auto}
+}
+@media (max-width:365px) {
+  .cool-project .lpc-case .chrome nav a[href="#approach"] span {font-size:0}
+  .cool-project .lpc-case .chrome nav a[href="#approach"] span::after {content:"Design"; font-size:10px}
+}
